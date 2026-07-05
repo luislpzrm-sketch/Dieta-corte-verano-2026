@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Dieta Definicion</title>
+    <meta name="theme-color" content="#08090b">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="Dieta">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="apple-touch-icon" href="assets/icon-180.png">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="hero" id="hero">
+        <div class="hero-media" id="heroMedia"></div>
+        <nav class="topbar" aria-label="Controles principales">
+          <div class="hero-copy">
+            <p class="eyebrow">De aqui a septiembre</p>
+            <h1>Fisico objetivo</h1>
+            <p class="hero-line">El protagonista es el resultado. La dieta es el camino.</p>
+          </div>
+          <div class="day-switch" role="group" aria-label="Tipo de dia">
+            <button class="switch-btn active" id="trainingBtn" type="button">Entreno</button>
+            <button class="switch-btn" id="restBtn" type="button">Descanso</button>
+          </div>
+        </nav>
+        <section class="hero-content">
+          <div class="today-panel">
+            <div>
+              <span class="label">Hoy</span>
+              <strong id="dayTitle">Dia entreno</strong>
+            </div>
+            <div>
+              <span class="label">Objetivo</span>
+              <strong id="calorieTarget">2300 kcal</strong>
+            </div>
+            <div>
+              <span class="label">Plan</span>
+              <strong id="macroTarget">P180 C250 G55</strong>
+            </div>
+          </div>
+          <blockquote id="motivationQuote">La definicion no va de sufrir: va de no negociar contigo cuando toca cumplir.</blockquote>
+        </section>
+      </header>
+
+      <main>
+        <section class="dashboard" aria-label="Resumen del dia">
+          <article class="metric-card">
+            <span class="label">Comidas hechas</span>
+            <strong><span id="mealsDone">0</span>/<span id="mealsTotal">0</span></strong>
+            <div class="progress"><span id="mealProgress"></span></div>
+          </article>
+          <article class="metric-card">
+            <span class="label">Agua</span>
+            <strong><span id="waterLiters">0.0</span>L/<span id="waterGoal">3.5</span>L</strong>
+            <div class="progress water"><span id="waterProgress"></span></div>
+          </article>
+          <article class="metric-card">
+            <span class="label">Racha</span>
+            <strong><span id="streakCount">0</span> dias</strong>
+            <div class="microcopy" id="streakText">Marca tus comidas y agua.</div>
+          </article>
+        </section>
+
+        <section class="water-panel">
+          <div>
+            <span class="label">Hidratacion</span>
+            <h2>3.5L minimo, 4L con calor</h2>
+          </div>
+          <div class="water-actions">
+            <button class="icon-btn" id="waterMinus" type="button" aria-label="Restar 250 mililitros">-250</button>
+            <button class="primary-btn" id="waterPlus" type="button">+250ml</button>
+            <label class="toggle">
+              <input id="hotDay" type="checkbox">
+              <span>Dia de calor</span>
+            </label>
+          </div>
+        </section>
+
+        <section class="content-grid">
+          <div class="meal-column">
+            <div class="section-heading">
+              <span class="label">Plan del dia</span>
+              <h2 id="planHeading">Dia entreno</h2>
+            </div>
+            <div class="meal-list" id="mealList"></div>
+          </div>
+
+          <aside class="side-column">
+            <section class="focus-panel">
+              <span class="label">Objetivo visual</span>
+              <h2>Primero apretar, luego construir.</h2>
+              <p>Hasta septiembre: cintura mas seca, adherencia diaria y entrenos fuertes. Despues: volumen con cabeza, manteniendo el control que estas creando ahora.</p>
+              <div class="date-meter">
+                <span>Inicio</span>
+                <div class="progress"><span id="dateProgress"></span></div>
+                <span>Septiembre</span>
+              </div>
+            </section>
+
+            <section class="supp-panel">
+              <span class="label">Recordatorios</span>
+              <ul>
+                <li>Domingo noche: cheat meal sin compensar el lunes.</li>
+                <li>500ml agua con limon al despertar.</li>
+                <li>Magnesio 22:30, 30 min antes de dormir.</li>
+                <li>Suplementos segun tu pauta profesional.</li>
+              </ul>
+            </section>
+          </aside>
+        </section>
+
+        <section class="gallery-section">
+          <div class="section-heading">
+            <span class="label">Motivacion</span>
+            <h2>Fisico objetivo</h2>
+          </div>
+          <div class="gallery" id="gallery"></div>
+        </section>
+      </main>
+    </div>
+
+    <div class="lightbox" id="lightbox" aria-hidden="true">
+      <div class="lightbox-backdrop" id="lightboxBackdrop"></div>
+      <section class="lightbox-panel" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle">
+        <button class="lightbox-close" id="lightboxClose" type="button" aria-label="Cerrar foto">Cerrar</button>
+        <img id="lightboxImage" src="" alt="">
+        <div class="lightbox-text">
+          <span class="label" id="lightboxTag">Motivacion</span>
+          <h2 id="lightboxTitle"></h2>
+          <p id="lightboxPhrase"></p>
+        </div>
+      </section>
+    </div>
+
+    <script src="app.js"></script>
+    <script>
+      if ("serviceWorker" in navigator) {
+        window.addEventListener("load", () => {
+          navigator.serviceWorker.register("./sw.js");
+        });
+      }
+    </script>
+  </body>
+</html>
